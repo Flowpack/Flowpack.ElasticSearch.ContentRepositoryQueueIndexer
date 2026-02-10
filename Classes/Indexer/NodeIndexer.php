@@ -58,7 +58,8 @@ class NodeIndexer extends ContentRepositoryAdaptor\Indexer\NodeIndexer
             $this->removeNode($node, $targetWorkspaceName);
             return;
         }
-        if ($this->enableLiveAsyncIndexing !== true) {
+        // During bulk builds (postfix is set), always index directly to avoid async queuing
+        if ($this->enableLiveAsyncIndexing !== true || $this->indexNamePostfix !== '') {
             parent::indexNode($node, $targetWorkspaceName);
 
             return;
@@ -88,7 +89,8 @@ class NodeIndexer extends ContentRepositoryAdaptor\Indexer\NodeIndexer
      */
     public function removeNode(NodeInterface $node, string $targetWorkspaceName = null): void
     {
-        if ($this->enableLiveAsyncIndexing !== true) {
+        // During bulk builds (postfix is set), always remove directly to avoid async queuing
+        if ($this->enableLiveAsyncIndexing !== true || $this->indexNamePostfix !== '') {
             parent::removeNode($node, $targetWorkspaceName);
 
             return;
